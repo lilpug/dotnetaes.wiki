@@ -18,3 +18,30 @@ using DotNetAES;
 ```
 
 <br /><br />
+
+
+
+## Encryption Functions
+
+**NOTE: All encryption functions will accept the key and IV in either base64 string or byte array formats.**
+
+
+### EncryptToString
+This function encrypts a specified object into a base64 encrypted string.
+
+Syntax
+```C#
+string EncryptToString(object data, object key, object IV)
+```
+
+Example Usage
+```C#
+string exampleString = "this is a test string.";
+
+//Generates a key and IV for the example
+string key = AES.CreateStringKey();
+string IV = AES.CreateStringIV();
+
+//Encrypts the string
+string encryptedString = AES.EncryptToString(exampleString, key, IV);
+```
