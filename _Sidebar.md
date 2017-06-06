@@ -1,13 +1,13 @@
-[Introduction](#Introduction)
+[Introduction](#introduction)
 
-[Security Information](#Security-Information)
+[Security Information](#security-information)
 
-[Getting Started](#Getting-Started)
+[Getting Started](#getting-started)
 
 ***
 
-[Encryption Functions](#Encryption-Functions)
+[Encryption Functions](#encryption-functions)
 
-[EncryptToString](#EncryptToString)
+[EncryptToString](#encrypttostring)
 
 ***
