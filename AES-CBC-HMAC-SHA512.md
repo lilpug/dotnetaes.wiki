@@ -14,7 +14,7 @@ Syntax
 string EncryptToString(object data, object cryptKey, object authKey)
 ```
 
-Example Usage
+Normal Example
 ```C#
 string exampleString = "this is a test string.";
 
@@ -23,7 +23,7 @@ string cryptKey = AESHMAC512.CreateStringAESKey();
 string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 // Encrypts the string
-string encryptedString = AES.EncryptToString(exampleString, cryptKey, authKey);
+string encryptedString = AESHMAC512.EncryptToString(exampleString, cryptKey, authKey);
 ```
 
 
@@ -35,7 +35,7 @@ Syntax
 byte[] EncryptToBytes(object data, object cryptKey, object authKey)
 ```
 
-Example Usage
+Normal Example
 ```C#
 string exampleString = "this is a test string.";
 
@@ -44,7 +44,7 @@ string cryptKey = AESHMAC512.CreateStringAESKey();
 string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 // Encrypts the string into bytes
-byte[] encryptedBytes = AES.EncryptToBytes(exampleString, cryptKey, authKey);
+byte[] encryptedBytes = AESHMAC512.EncryptToBytes(exampleString, cryptKey, authKey);
 ```
 
 
@@ -56,7 +56,7 @@ Syntax
 bool SaveEncryptedFile(string path, byte[] fileData, object cryptKey, object authKey)
 ```
 
-Example Usage
+Normal Example
 ```C#
 // Generates a encryption key and the authentication key for the example
 string cryptKey = AESHMAC512.CreateStringAESKey();
@@ -66,7 +66,7 @@ string authKey = AESHMAC512.CreateStringAuthenticationKey();
 byte[] file = File.ReadAllBytes("C:\1.jpg");
 
 // Saves the loaded file data as an encrypted file
-bool encryptedCheck = AES.SaveEncryptedFile($@"C:\1_encrypted.jpg", file, cryptKey, authKey);
+bool encryptedCheck = AESHMAC512.SaveEncryptedFile($@"C:\1_encrypted.jpg", file, cryptKey, authKey);
 ```
 
 
@@ -78,14 +78,14 @@ Syntax
 byte[] LoadEncryptedFile(string path, object cryptKey, object authKey)
 ```
 
-Example Usage
+Normal Example
 ```C#
 // Generates a encryption key and the authentication key for the example
 string cryptKey = AESHMAC512.CreateStringAESKey();
 string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 // Loads the file data and gets the encrypted version of it
-byte[] encryptedCheck = AES.LoadEncryptedFile($@"C:\1.jpg", cryptKey, authKey);
+byte[] encryptedCheck = AESHMAC512.LoadEncryptedFile($@"C:\1.jpg", cryptKey, authKey);
 ```
 
 
@@ -103,9 +103,10 @@ This function decrypts the supplied encryption string or byte array into a speci
 Syntax
 ```C#
 T DecryptToType<T>(object data, object cryptKey, object authKey)
+T DecryptToType<T>(object data, object cryptKey, object authKey, int maxSecondsDifference)
 ```
 
-Example Usage
+Normal Example
 ```C#
 string exampleString = "this is a test string.";
 
@@ -114,10 +115,10 @@ string cryptKey = AESHMAC512.CreateStringAESKey();
 string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 // Encrypts the string
-string encryptedString = AES.EncryptToString(exampleString, cryptKey, authKey);
+string encryptedString = AESHMAC512.EncryptToString(exampleString, cryptKey, authKey);
 
 // Decrypts the string base64 encrypted string back into a string format
-string decryptedString = AES.DecryptToType<string>(encryptedString, cryptKey, authKey);
+string decryptedString = AESHMAC512.DecryptToType<string>(encryptedString, cryptKey, authKey);
 ```
 
 Object Example
@@ -144,14 +145,14 @@ private static bool ObjectEncryption()
 	};
 
 	// Encrypts the user object into a string
-	string encryptedString = AES.EncryptToString(user, cryptKey, authKey);
+	string encryptedString = AESHMAC512.EncryptToString(user, cryptKey, authKey);
 
 	// Decrypts the it back into a user object
-	TestUser decryptedObject = AES.DecryptToType<TestUser>(encryptedString, cryptKey, authKey);
+	TestUser decryptedObject = AESHMAC512.DecryptToType<TestUser>(encryptedString, cryptKey, authKey);
 }
 ```
 
-Expiration Time Example
+Expiration Example
 **Note: This will work for all types like the functions above.**
 
 ```C#
@@ -164,19 +165,11 @@ string cryptKey = AESHMAC512.CreateStringAESKey();
 string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 // Encrypts the string
-string encryptedString = AES.EncryptToString(exampleString, cryptKey, authKey);
+string encryptedString = AESHMAC512.EncryptToString(exampleString, cryptKey, authKey);
 
 // Decrypts the string base64 encrypted string back into a string format if its within the 30 second limit from being encrypted, otherwise it will throw an authentication exception.
-string decryptedString = AES.DecryptToType<string>(encryptedString, cryptKey, authKey, expirationSeconds);
+string decryptedString = AESHMAC512.DecryptToType<string>(encryptedString, cryptKey, authKey, expirationSeconds);
 ```
-
-
-
-
-
-
-
-
 
 
 
@@ -185,21 +178,38 @@ This function decrypts the supplied encryption string or byte array and saves it
 
 Syntax
 ```C#
-bool SaveDecryptedFile(string path, byte[] fileData, object key, object IV)
+bool SaveDecryptedFile(string path, byte[] fileData, object cryptKey, object authKey)
+bool SaveDecryptedFile(string path, byte[] fileData, object cryptKey, object authKey, int maxSecondsDifference)
 ```
 
-Example Usage
+Normal Example
 ```C#
-//Generates a key and IV for the example
-string key = AES.CreateStringKey();
-string IV = AES.CreateStringIV();
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
-//Loads the encrypted files data
+// Loads the encrypted files data
 byte[] encryptedFile = File.ReadAllBytes($@"C:\1.jpg");
 
-//Saves the loaded encrypted data into a decrypted file
-bool decryptedCheck = AES.SaveDecryptedFile($@"C:\1_decrypted.jpg", encryptedFile, key, IV);
+// Saves the loaded encrypted data into a decrypted file
+bool decryptedCheck = AESHMAC512.SaveDecryptedFile($@"C:\1_decrypted.jpg", encryptedFile, cryptKey, authKey);
 ```
+
+Expiration Example
+```C#
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
+
+int expirationSeconds = 30;
+
+// Loads the encrypted files data
+byte[] encryptedFile = File.ReadAllBytes($@"C:\1.jpg");
+
+// Saves the loaded encrypted data into a decrypted file if its within the 30 second limit from being encrypted, otherwise throws an Authentication exception.
+bool decryptedCheck = AESHMAC512.SaveDecryptedFile($@"C:\1_decrypted.jpg", encryptedFile, cryptKey, authKey, expirationSeconds);
+```
+
 
 
 ### LoadDecryptedFile
@@ -207,25 +217,35 @@ This function loads an encrypted file from the specified location, decrypts it a
 
 Syntax
 ```C#
-byte[] LoadDecryptedFile(string path, object key, object IV)
+byte[] LoadDecryptedFile(string path, object cryptKey, object authKey)
+byte[] LoadDecryptedFile(string path, object cryptKey, object authKey, int maxSecondsDifference)
 ```
 
-Example Usage
+Normal Example
 ```C#
-//Generates a key and IV for the example
-string key = AES.CreateStringKey();
-string IV = AES.CreateStringIV();
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
-//Loads the encrypted data and decrypts it into a byte array
-byte[] decryptedCheck = AES.LoadDecryptedFile($@"C:\1_encrypted.jpg", key, IV);
+// Loads the encrypted data and decrypts it into a byte array
+byte[] decryptedCheck = AESHMAC512.LoadDecryptedFile($@"C:\1_encrypted.jpg", cryptKey, authKey);
 ```
 
 
+Expiration Example
+```C#
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
+
+int expirationSeconds = 30;
+
+// Loads the encrypted data and decrypts it into a byte array if its within the 30 second limit from being encrypted, otherwise throws an Authentication exception.
+byte[] decryptedCheck = AESHMAC512.LoadDecryptedFile($@"C:\1_encrypted.jpg", cryptKey, authKey, expirationSeconds);
+```
 
 
 ## DataTable Extension Functions
-
-**NOTE: All DataTable encryption extension functions populate the iv column with a randomly generated IV per row.**
 
 The following DataTable will be used in all examples below.
 ```C#
@@ -251,12 +271,12 @@ To start using the DataTable extension functions add the following namespace.
 using DotNetAES.Extensions;
 ```
 
-### AESEncrypt
+### AESHMAC512Encrypt
 This function encrypts all the columns in a DataTable except the IV column.
 
 Syntax
 ```C#
-DataTable AESEncrypt(this DataTable data, string ivColumnName, object key)
+DataTable AESHMAC512Encrypt(this DataTable data, object cryptKey, object authKey)
 ```
 
 Example Usage
