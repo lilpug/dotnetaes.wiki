@@ -203,7 +203,7 @@ byte[] decryptedCheck = AES.LoadDecryptedFile($@"C:\1_encrypted.jpg", key, IV);
 
 **NOTE: All DataTable encryption extension functions populate the iv column with a randomly generated IV per row.**
 
-the following DataTable will be used in all examples below.
+The following DataTable will be used in all examples below.
 ```C#
 DataTable dt = new DataTable()
 {
@@ -222,9 +222,13 @@ DataTable dt = new DataTable()
 };
 ```
 
+To start using the DataTable extension functions add the following namespace.
+```C#
+using DotNetAES.Extensions;
+```
 
 ### AESEncrypt
-This function encrypts all the columns in a DataTable except the IV column
+This function encrypts all the columns in a DataTable except the IV column.
 
 Syntax
 ```C#
@@ -281,7 +285,7 @@ dt = dt.AESEncryptOnly("column_iv", key, "column_two");
 
 
 ### AESDecrypt
-This function decrypts all the columns in a DataTable except the IV column
+This function decrypts all the columns in a DataTable except the IV column.
 
 Syntax
 ```C#
