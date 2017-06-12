@@ -2,6 +2,73 @@
 
 The AESHMAC512 algorithm does use IV's but it combines them with the data which means it will be a different IV per encrypted data item.
 
+
+## Generation Functions
+
+### CreateStringAuthenticationKey
+
+This function generates an authentication key for the HMAC SHA512 algorithm and returns it in base64 string format.
+
+Syntax
+```C#
+string CreateStringAuthenticationKey()
+```
+
+Normal Example
+```C#
+// Generates an authentication key for the example
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
+```
+
+### CreateByteAuthenticationKey
+
+This function generates an authentication key for the HMAC SHA512 algorithm and returns it in a byte array format.
+
+Syntax
+```C#
+byte[] CreateByteAuthenticationKey()
+```
+
+Normal Example
+```C#
+// Generates an authentication key for the example
+byte[] authKey = AESHMAC512.CreateByteAuthenticationKey();
+```
+
+
+### CreateStringAESKey
+
+This function generates a key for the AES CBC algorithm and returns it in a base64 string format.
+
+Syntax
+```C#
+string CreateStringAESKey()
+```
+
+Normal Example
+```C#
+// Generates a AES CBC key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+```
+
+### CreateByteAESKey
+
+This function generates a key for the AES CBC algorithm and returns it in a byte array format.
+
+Syntax
+```C#
+byte[] CreateByteAESKey()
+```
+
+Normal Example
+```C#
+// Generates a AES CBC key for the example
+byte[] cryptKey = AESHMAC512.CreateByteAESKey();
+```
+
+
+
+
 ## Encryption Functions
 
 **NOTE: All encryption functions will accept the keys in either base64 string or byte array formats.**
