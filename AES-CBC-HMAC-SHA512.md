@@ -38,7 +38,7 @@ byte[] authKey = AESHMAC512.CreateByteAuthenticationKey();
 
 ### CreateStringAESKey
 
-This function generates a key for the AES CBC algorithm and returns it in a base64 string format.
+This function generates a 256 bit key for the AES CBC algorithm and returns it in a base64 string format.
 
 Syntax
 ```C#
@@ -53,7 +53,7 @@ string cryptKey = AESHMAC512.CreateStringAESKey();
 
 ### CreateByteAESKey
 
-This function generates a key for the AES CBC algorithm and returns it in a byte array format.
+This function generates a 256 bit key for the AES CBC algorithm and returns it in a byte array format.
 
 Syntax
 ```C#
