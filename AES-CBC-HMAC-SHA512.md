@@ -272,7 +272,7 @@ using DotNetAES.Extensions;
 ```
 
 ### AESHMAC512Encrypt
-This function encrypts all the columns in a DataTable except the IV column.
+This function encrypts all the columns in a DataTable.
 
 Syntax
 ```C#
@@ -281,103 +281,109 @@ DataTable AESHMAC512Encrypt(this DataTable data, object cryptKey, object authKey
 
 Example Usage
 ```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
+
+// Encrypts the DataTable and returns it
+dt = dt.AESHMAC512Encrypt(cryptKey, authKey);
+```
+
+
+### AESHMAC512EncryptIgnore
+This function encrypts all the columns in a DataTable except all column names in the ignore list.
+
+Syntax
+```C#
+DataTable AESHMAC512EncryptIgnore(this DataTable data, object cryptKey, object authKey, params string[] ignoreColumns)
+```
+
+Example Usage
+```C#
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 //Encrypts the DataTable and returns it
-dt = dt.AESEncrypt("column_iv", key);
+dt = dt.AESHMAC512EncryptIgnore(cryptKey, authKey, "column_two");
 ```
 
 
-### AESEncryptIgnore
-This function encrypts all the columns in a DataTable except the IV column and all column names in the ignore list.
+### AESHMAC512EncryptOnly
+This function encrypts only the specified columns in a DataTable.
 
 Syntax
 ```C#
-DataTable AESEncryptIgnore(this DataTable data, string ivColumnName, object key, params string[] ignoreColumns)
+DataTable AESHMAC512EncryptOnly(this DataTable data, object cryptKey, object authKey, params string[] onlyColumns)
 ```
 
 Example Usage
 ```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 //Encrypts the DataTable and returns it
-dt = dt.AESEncryptIgnore("column_iv", key, "column_two");
+dt = dt.AESHMAC512EncryptOnly(cryptKey, authKey, "column_two");
 ```
 
 
-### AESEncryptOnly
-This function encrypts only the specified columns in a DataTable using the IV column.
+
+
+
+### AESHMAC512Decrypt
+This function decrypts all the columns in a DataTable.
 
 Syntax
 ```C#
-DataTable AESEncryptOnly(this DataTable data, string ivColumnName, object key, params string[] onlyColumns)
+DataTable AESHMAC512Decrypt(this DataTable data, object cryptKey, object authKey)
 ```
 
 Example Usage
 ```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
-
-//Encrypts the DataTable and returns it
-dt = dt.AESEncryptOnly("column_iv", key, "column_two");
-```
-
-
-
-
-
-### AESDecrypt
-This function decrypts all the columns in a DataTable except the IV column.
-
-Syntax
-```C#
-DataTable AESDecrypt(this DataTable data, string ivColumnName, object key)
-```
-
-Example Usage
-```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 //Decrypts the DataTable and returns it
-dt = dt.AESDecrypt("column_iv", key);
+dt = dt.AESHMAC512Decrypt(cryptKey, authKey);
 ```
 
 
-### AESDecryptIgnore
-This function decrypts all the columns in a DataTable except the iv column and all column names in the ignore list.
+### AESHMAC512DecryptIgnore
+This function decrypts all the columns in a DataTable except all column names in the ignore list.
 
 Syntax
 ```C#
-DataTable AESDecryptIgnore(this DataTable data, string ivColumnName, object key, params string[] ignoreColumns)
+DataTable AESHMAC512DecryptIgnore(this DataTable data, object cryptKey, object authKey, params string[] ignoreColumns)
 ```
 
 Example Usage
 ```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 //Decrypts the DataTable and returns it
-dt = dt.AESDecryptIgnore("column_iv", key, "column_two");
+dt = dt.AESDecryptIgnore(cryptKey, authKey, "column_two");
 ```
 
-### AESDecryptOnly
-This function decrypts only the specified columns in a DataTable using the IV column.
+### AESHMAC512DecryptOnly
+This function decrypts only the specified columns in a DataTable.
 
 Syntax
 ```C#
-DataTable AESDecryptOnly(this DataTable data, string ivColumnName, object key, params string[] onlyColumns)
+DataTable AESHMAC512DecryptOnly(this DataTable data, object cryptKey, object authKey, params string[] onlyColumns)
 ```
 
 Example Usage
 ```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
+// Generates a encryption key and the authentication key for the example
+string cryptKey = AESHMAC512.CreateStringAESKey();
+string authKey = AESHMAC512.CreateStringAuthenticationKey();
 
 //Decrypts the DataTable and returns it
-dt = dt.AESDecryptOnly("column_iv", key, "column_two");
+dt = dt.AESHMAC512DecryptOnly(cryptKey, authKey, "column_two");
 ```
 
 
