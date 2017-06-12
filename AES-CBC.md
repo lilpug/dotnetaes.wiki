@@ -4,6 +4,71 @@ It is highly recommended that you keep your encryption key and IV's separate.
 
 Its also recommended that you regenerate your IVs for every call of the encryption functions.
 
+## Generation Functions
+
+### CreateStringKey
+
+This function generates the 256 bit AES CBC key and returns it in base64 string format.
+
+Syntax
+```C#
+string CreateStringKey()
+```
+
+Normal Example
+```C#
+// Generates the AES key for the example
+string key = AES.CreateStringKey();
+```
+
+### CreateByteKey
+
+This function generates the 256 bit AES CBC key and returns it in a byte array format.
+
+Syntax
+```C#
+byte[] CreateByteKey()
+```
+
+Normal Example
+```C#
+// Generates the AES key for the example
+byte[] key= AES.CreateByteKey();
+```
+
+
+### CreateStringIV
+
+This function generates the IV for the AES CBC algorithm and returns it in a base64 string format.
+
+Syntax
+```C#
+string CreateStringIV()
+```
+
+Normal Example
+```C#
+// Generates a AES CBC IV for the example
+string iv = AES.CreateStringIV();
+```
+
+### CreateByteIV
+
+This function generates an IV for the AES CBC algorithm and returns it in a byte array format.
+
+Syntax
+```C#
+byte[] CreateByteIV()
+```
+
+Normal Example
+```C#
+// Generates a AES CBC IV for the example
+byte[] iv = AES.CreateByteIV();
+```
+
+
+
 ## Encryption Functions
 
 **NOTE: All encryption functions will accept the key and IV in either base64 string or byte array formats.**
