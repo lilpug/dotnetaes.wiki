@@ -1,70 +1,64 @@
-## Security Information
-
-It is highly recommended that you keep your encryption key and IV's separate. 
-
-Its also recommended that you regenerate your IVs for every call of the encryption functions.
-
 ## Generation Functions
 
-### CreateStringKey
+### CreateAESStringKey
 
 This function generates the 256 bit AES CBC key and returns it in base64 string format.
 
 Syntax
 ```C#
-string CreateStringKey()
+string CreateAESStringKey()
 ```
 
 Normal Example
 ```C#
 // Generates the AES key for the example
-string key = AES.CreateStringKey();
+string key = AES.CreateAESStringKey();
 ```
 
-### CreateByteKey
+### CreateAESByteKey
 
 This function generates the 256 bit AES CBC key and returns it in a byte array format.
 
 Syntax
 ```C#
-byte[] CreateByteKey()
+byte[] CreateAESByteKey()
 ```
 
 Normal Example
 ```C#
 // Generates the AES key for the example
-byte[] key= AES.CreateByteKey();
+byte[] key= AES.CreateAESByteKey();
 ```
 
 
-### CreateStringIV
+### CreateAESStringIV
 
 This function generates the IV for the AES CBC algorithm and returns it in a base64 string format.
 
 Syntax
 ```C#
-string CreateStringIV()
+string CreateAESStringIV()
 ```
 
 Normal Example
 ```C#
 // Generates a AES CBC IV for the example
-string iv = AES.CreateStringIV();
+string iv = AES.CreateAESStringIV();
 ```
 
-### CreateByteIV
+### CreateAESByteIV
 
 This function generates an IV for the AES CBC algorithm and returns it in a byte array format.
 
 Syntax
 ```C#
-byte[] CreateByteIV()
+byte[] CreateAESByteIV()
 ```
 
 Normal Example
 ```C#
 // Generates a AES CBC IV for the example
-byte[] iv = AES.CreateByteIV();
+byte[] iv = AES.CreateAESByteIV();
 ```
 
 
@@ -84,11 +78,13 @@ string EncryptToString(object data, object key, object IV)
 
 Example Usage
 ```C#
+AES AES = new AES();
+
 string exampleString = "this is a test string.";
 
 //Generates a key and IV for the example
-string key = AES.CreateStringKey();
-string IV = AES.CreateStringIV();
+string key = AES.CreateAESStringKey();
+string IV = AES.CreateAESStringIV();
 
 //Encrypts the string
 string encryptedString = AES.EncryptToString(exampleString, key, IV);
@@ -105,59 +101,17 @@ byte[] EncryptToBytes(object data, object key, object IV)
 
 Example Usage
 ```C#
+AES AES = new AES();
+
 string exampleString = "this is a test string.";
 
 //Generates a key and IV for the example
-string key = AES.CreateStringKey();
-string IV = AES.CreateStringIV();
+string key = AES.CreateAESStringKey();
+string IV = AES.CreateAESStringIV();
 
 //Encrypts the string into bytes
 byte[] encryptedBytes = AES.EncryptToBytes(exampleString, key, IV);
 ```
-
-
-### SaveEncryptedFile
-This function encrypts some supplied data and then saves it at the specified location.
-
-Syntax
-```C#
-bool SaveEncryptedFile(string path, byte[] fileData, object key, object IV)
-```
-
-Example Usage
-```C#
-//Generates a key and IV for the example
-string key = AES.CreateStringKey();
-string IV = AES.CreateStringIV();
-
-//Reads the file data like normal
-byte[] file = File.ReadAllBytes("C:\1.jpg");
-
-//Saves the loaded file data as an encrypted file
-bool encryptedCheck = AES.SaveEncryptedFile($@"C:\1_encrypted.jpg", file, key, IV);
-```
-
-
-### LoadEncryptedFile
-This function loads a file from the path specified and returns the encrypts version of it.
-
-Syntax
-```C#
-byte[] LoadEncryptedFile(string path, object key, object IV)
-```
-
-Example Usage
-```C#
-//Generates a key and IV for the example
-string key = AES.CreateStringKey();
-string IV = AES.CreateStringIV();
-
-//Loads the file data and gets the encrypted version of it
-byte[] encryptedCheck = AES.LoadEncryptedFile($@"C:\1.jpg", key, IV);
-```
-
-
-
 
 ## Decryption Functions
 
@@ -176,11 +130,13 @@ T DecryptToType<T>(object data, object key, object IV)
 
 Example Usage
 ```C#
+AES AES = new AES();
+
 string exampleString = "this is a test string.";
 
 //Generates a key and IV for the example
-string key = AES.CreateStringKey();
-string IV = AES.CreateStringIV();
+string key = AES.CreateAESStringKey();
+string IV = AES.CreateAESStringIV();
 
 //Encrypts the string
 string encryptedString = AES.EncryptToString(exampleString, key, IV);
@@ -201,9 +157,9 @@ public class TestUser
 
 private static bool ObjectEncryption()
 {
-	//Generates a key and IV for the example
-	string key = AES.CreateStringKey();
-	string IV = AES.CreateStringIV();
+        //Generates a key and IV for the example
+        string key = AES.CreateAESStringKey();
+        string IV = AES.CreateAESStringIV();
 
 	//Creates an object
 	TestUser user = new TestUser()
@@ -218,185 +174,4 @@ private static bool ObjectEncryption()
 	//Decrypts the it back into a user object
 	TestUser decryptedObject = AES.DecryptToType<TestUser>(encryptedString, key, IV);
 }
-```
-
-
-### SaveDecryptedFile
-This function decrypts the supplied encryption string or byte array and saves it to a specified location.
-
-Syntax
-```C#
-bool SaveDecryptedFile(string path, byte[] fileData, object key, object IV)
-```
-
-Example Usage
-```C#
-//Generates a key and IV for the example
-string key = AES.CreateStringKey();
-string IV = AES.CreateStringIV();
-
-//Loads the encrypted files data
-byte[] encryptedFile = File.ReadAllBytes($@"C:\1.jpg");
-
-//Saves the loaded encrypted data into a decrypted file
-bool decryptedCheck = AES.SaveDecryptedFile($@"C:\1_decrypted.jpg", encryptedFile, key, IV);
-```
-
-
-### LoadDecryptedFile
-This function loads an encrypted file from the specified location, decrypts it and then returns the data for it.
-
-Syntax
-```C#
-byte[] LoadDecryptedFile(string path, object key, object IV)
-```
-
-Example Usage
-```C#
-//Generates a key and IV for the example
-string key = AES.CreateStringKey();
-string IV = AES.CreateStringIV();
-
-//Loads the encrypted data and decrypts it into a byte array
-byte[] decryptedCheck = AES.LoadDecryptedFile($@"C:\1_encrypted.jpg", key, IV);
-```
-
-
-
-
-## DataTable Extension Functions
-
-**NOTE: All DataTable encryption extension functions populate the iv column with a randomly generated IV per row.**
-
-The following DataTable will be used in all examples below.
-```C#
-DataTable dt = new DataTable()
-{
-	Columns =
-	{
-		"column_one","column_two", "column_three", "column_four", "column_five", "column_iv",
-	},
-	Rows =
-	{
-		{ "one", "two", "three", "four", "five" },
-		{ "one2", "two2", "three2", "four2", "five2" },
-		{ "3one", "t3wo", "three3", "four3", "five3" },
-		{ 2, 3, 4, 5, 6 },
-		{ DateTime.Now, 2, 3 },
-	}
-};
-```
-
-To start using the DataTable extension functions add the following namespace.
-```C#
-using DotNetAES.Extensions;
-```
-
-### AESEncrypt
-This function encrypts all the columns in a DataTable except the IV column.
-
-Syntax
-```C#
-DataTable AESEncrypt(this DataTable data, string ivColumnName, object key)
-```
-
-Example Usage
-```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
-
-//Encrypts the DataTable and returns it
-dt = dt.AESEncrypt("column_iv", key);
-```
-
-
-### AESEncryptIgnore
-This function encrypts all the columns in a DataTable except the IV column and all column names in the ignore list.
-
-Syntax
-```C#
-DataTable AESEncryptIgnore(this DataTable data, string ivColumnName, object key, params string[] ignoreColumns)
-```
-
-Example Usage
-```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
-
-//Encrypts the DataTable and returns it
-dt = dt.AESEncryptIgnore("column_iv", key, "column_two");
-```
-
-
-### AESEncryptOnly
-This function encrypts only the specified columns in a DataTable using the IV column.
-
-Syntax
-```C#
-DataTable AESEncryptOnly(this DataTable data, string ivColumnName, object key, params string[] onlyColumns)
-```
-
-Example Usage
-```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
-
-//Encrypts the DataTable and returns it
-dt = dt.AESEncryptOnly("column_iv", key, "column_two");
-```
-
-
-
-
-
-### AESDecrypt
-This function decrypts all the columns in a DataTable except the IV column.
-
-Syntax
-```C#
-DataTable AESDecrypt(this DataTable data, string ivColumnName, object key)
-```
-
-Example Usage
-```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
-
-//Decrypts the DataTable and returns it
-dt = dt.AESDecrypt("column_iv", key);
-```
-
-
-### AESDecryptIgnore
-This function decrypts all the columns in a DataTable except the iv column and all column names in the ignore list.
-
-Syntax
-```C#
-DataTable AESDecryptIgnore(this DataTable data, string ivColumnName, object key, params string[] ignoreColumns)
-```
-
-Example Usage
-```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
-
-//Decrypts the DataTable and returns it
-dt = dt.AESDecryptIgnore("column_iv", key, "column_two");
-```
-
-### AESDecryptOnly
-This function decrypts only the specified columns in a DataTable using the IV column.
-
-Syntax
-```C#
-DataTable AESDecryptOnly(this DataTable data, string ivColumnName, object key, params string[] onlyColumns)
-```
-
-Example Usage
-```C#
-//Generates a key for the example
-string key = AES.CreateStringKey();
-
-//Decrypts the DataTable and returns it
-dt = dt.AESDecryptOnly("column_iv", key, "column_two");
 ```
