@@ -157,6 +157,8 @@ public class TestUser
 
 private static bool ObjectEncryption()
 {
+        AES AES = new AES();
+
         //Generates a key and IV for the example
         string key = AES.CreateAESStringKey();
         string IV = AES.CreateAESStringIV();
